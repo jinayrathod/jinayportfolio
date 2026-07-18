@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jinay Rathod - Portfolio</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1829 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 200, 255, 0.5), 0 0 40px rgba(0, 150, 255, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(0, 200, 255, 0.8), 0 0 60px rgba(0, 150, 255, 0.6); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-20px); }
+            50% { transform: translateY(20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 200, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 200, 255, 0.7); }
+        }
+
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1829 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 100, 200, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 50%, #ff0080 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease-out;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.4s ease-out;
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(0, 200, 255, 0.8);
+            background: linear-gradient(135deg, #00e5ff 0%, #00aaff 100%);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+        }
+
+        /* SKILLS SECTION */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .skill-badge {
+            padding: 20px;
+            background: rgba(0, 200, 255, 0.1);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.6), inset 0 0 20px rgba(0, 200, 255, 0.2);
+            border-color: #00e5ff;
+            animation: pulse-glow 1s ease-in-out;
+        }
+
+        .skill-badge:hover::before {
+            left: 100%;
+        }
+
+        .skill-badge p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* PROJECTS SECTION */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .project-card {
+            background: rgba(20, 30, 60, 0.8);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 200, 255, 0.1) 0%, transparent 70%);
+            animation: rotate-border 4s linear infinite;
+            z-index: 1;
+        }
+
+        .project-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 60px rgba(0, 200, 255, 0.3), inset 0 0 20px rgba(0, 200, 255, 0.1);
+        }
+
+        .project-card h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: rgba(0, 200, 255, 0.2);
+            color: #00d4ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 200, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: rgba(0, 200, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* EDUCATION & ACHIEVEMENTS */
+        .edu-item, .achieve-item {
+            background: rgba(20, 30, 60, 0.6);
+            border-left: 4px solid #00d4ff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .edu-item:hover, .achieve-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
+        }
+
+        .edu-item h3, .achieve-item h3 {
+            color: #00d4ff;
+            margin-bottom: 8px;
+        }
+
+        .edu-item .date, .achieve-item .date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* CERTIFICATES SECTION */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-badge {
+            background: linear-gradient(135deg, rgba(0, 200, 255, 0.1) 0%, rgba(255, 100, 200, 0.1) 100%);
+            border: 2px dashed #00d4ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cert-badge:hover {
+            border-style: solid;
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* CONTACT SECTION */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .contact-card {
+            background: rgba(0, 200, 255, 0.05);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            background: rgba(0, 200, 255, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.4);
+        }
+
+        .contact-card a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.8);
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 200, 255, 0.2);
+            color: #888;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+            section h2 { font-size: 1.8rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Jinay Rathod</h1>
+            <p>MCA Student | Business Development Enthusiast | Tech Innovator</p>
+            <p style="font-size: 1rem; color: #888; margin-top: 15px;">Combining technical expertise with business acumen</p>
+            <button class="cta-btn">Explore My Work</button>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section style="background: rgba(0, 0, 0, 0.2); padding: 60px 0;">
+        <div class="container">
+            <h2>About Me</h2>
+            <div style="background: rgba(20, 30, 60, 0.6); border-left: 4px solid #00d4ff; padding: 40px; border-radius: 10px; animation: slideInLeft 0.8s ease-out;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #b0b0b0;">
+                    I'm an MCA student with a strong foundation in B.Com, combining business understanding with technical knowledge. 
+                    Passionate about Business Development, I excel at identifying opportunities, understanding customer needs, and building 
+                    strong client relationships. With expertise in analyzing market trends, presenting solutions, and contributing to revenue 
+                    generation, I'm dedicated to connecting business strategies with technology-driven solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section style="background: linear-gradient(135deg, rgba(0, 200, 255, 0.05) 0%, rgba(255, 100, 200, 0.05) 100%);">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-badge"><p>UI/UX (Figma)</p></div>
+                <div class="skill-badge"><p>HTML</p></div>
+                <div class="skill-badge"><p>CSS</p></div>
+                <div class="skill-badge"><p>JavaScript</p></div>
+                <div class="skill-badge"><p>Python</p></div>
+                <div class="skill-badge"><p>Java</p></div>
+                <div class="skill-badge"><p>C</p></div>
+                <div class="skill-badge"><p>Management</p></div>
+                <div class="skill-badge"><p>Team Work</p></div>
+                <div class="skill-badge"><p>Time Mgmt</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section>
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>🛍️ The Craft Spot</h3>
+                    <p>E-Commerce Art & Craft Website - A modern platform for handmade craft products with seamless user experience and secure transactions.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>🎯 Business Dev Portal</h3>
+                    <p>Custom portal for managing business leads and client relationships with advanced analytics and reporting features.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Data Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section style="background: rgba(0, 0, 0, 0.2);">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="edu-item">
+                <h3>MCA - Master of Computer Applications</h3>
+                <p>Shri Chimanbhai Patel Institute of Post Graduate, SVGU</p>
+                <span class="date">Pursuing | SGPA: 6.34 - 6.38</span>
+            </div>
+            <div class="edu-item">
+                <h3>B.COM - Bachelor of Commerce</h3>
+                <p>Shree Narayana College of Commerce, Gujarat University</p>
+                <span class="date">2021-2024 | CGPA: 7.15</span>
+            </div>
+            <div class="edu-item">
+                <h3>HSC & SSC</h3>
+                <p>CN Vidhyalay</p>
+                <span class="date">HSC: 64% | SSC: 62%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section style="background: linear-gradient(135deg, rgba(0, 200, 255, 0.05) 0%, rgba(255, 100, 200, 0.05) 100%);">
+        <div class="container">
+            <h2>Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-badge">
+                    <p style="color: #00d4ff; font-weight: 600;">🔒 Cybersecurity</p>
+                    <p style="color: #888; font-size: 0.9rem;">ISC2 | Aug 2025</p>
+                </div>
+                <div class="cert-badge">
+                    <p style="color: #00d4ff; font-weight: 600;">🎨 UI/UX Design</p>
+                    <p style="color: #888; font-size: 0.9rem;">Infosys | June 2025</p>
+                </div>
+                <div class="cert-badge">
+                    <p style="color: #00d4ff; font-weight: 600;">📊 Database Fundamentals</p>
+                    <p style="color: #888; font-size: 0.9rem;">Infosys | June 2025</p>
+                </div>
+                <div class="cert-badge">
+                    <p style="color: #00d4ff; font-weight: 600;">🐍 Python</p>
+                    <p style="color: #888; font-size: 0.9rem;">Infosys | July 2025</p>
+                </div>
+                <div class="cert-badge">
+                    <p style="color: #00d4ff; font-weight: 600;">☁️ AWS Cloud</p>
+                    <p style="color: #888; font-size: 0.9rem;">Bootcamp | Sept 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section>
+        <div class="container">
+            <h2>Achievements</h2>
+            <div class="achieve-item">
+                <h3>🏆 1st Place - College Garba Competition 2024</h3>
+                <span class="date">College Level Performance</span>
+            </div>
+            <div class="achieve-item">
+                <h3>🥈 Runner-up - Cricket Tournament 2024</h3>
+                <span class="date">College Level Championship</span>
+            </div>
+            <div class="achieve-item">
+                <h3>🎮 2nd Runner-up - Free Fire Tournament 2024</h3>
+                <span class="date">College Level Competition</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section style="background: linear-gradient(135deg, rgba(0, 200, 255, 0.05) 0%, rgba(255, 100, 200, 0.05) 100%);">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <p style="color: #888; margin-bottom: 10px;">📱 Phone</p>
+                    <a href="tel:+917383850938">+91 738-385-0938</a>
+                </div>
+                <div class="contact-card">
+                    <p style="color: #888; margin-bottom: 10px;">📧 Email</p>
+                    <a href="mailto:jinayrathod2733@gmail.com">jinayrathod2733@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <p style="color: #888; margin-bottom: 10px;">💼 LinkedIn</p>
+                    <a href="https://linkedin.com" target="_blank">Connect with Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Jinay Rathod. All rights reserved. | Crafted with passion and innovation</p>
+    </footer>
+
+</body>
+</html>
